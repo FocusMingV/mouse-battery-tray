@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: 语法编译检查
+        run: python -m compileall -q src tests scripts
+
+      - name: CLI 文档同步校验（docs/CLI_REFERENCE.md ↔ 实际子命令 / 参数 / 退出码）
+        run: python -m unittest discover -s tests -p "test_docs_sync.py" -v
+
+      - name: 运行全部单元测试
+        run: python -m unittest discover -s tests -v

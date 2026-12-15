@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>无线鼠标电量 · 图标设计</title>
+<style>
+  :root { --ink:#1b1b1f; --muted:#6b7280; --line:#e7e7ea; --bg:#fafafa; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:14px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+  .wrap { max-width:880px; margin:0 auto; padding:48px 28px 64px; }
+  h1 { font-size:22px; font-weight:600; letter-spacing:.2px; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:34px; }
+  h2 { font-size:13px; font-weight:600; color:var(--muted); letter-spacing:1.4px;
+        text-transform:uppercase; margin:38px 0 12px; }
+  .bar { display:flex; align-items:center; gap:2px; height:56px; padding:0 18px;
+          border-radius:12px; border:1px solid var(--line); }
+  .bar.light { background:#f3f3f3; }
+  .bar.dark  { background:#202020; border-color:#2e2e2e; }
+  .bar .spacer { flex:1; }
+  .bar .clock { font-size:12px; font-variant-numeric:tabular-nums; }
+  .bar.light .clock { color:#1b1b1f; }
+  .bar.dark .clock { color:#f2f2f2; }
+  .bar .chev { font-size:11px; opacity:.75; margin-right:10px; }
+  .bar img { margin:0 5px; }
+  .smallrow { display:flex; gap:2px; align-items:center; margin-top:10px; padding-left:2px; }
+  .smallrow img { margin-right:14px; }
+  .grid { display:grid; grid-template-columns:repeat(7,1fr); gap:10px; margin-top:8px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px;
+           padding:14px 8px 12px; text-align:center; }
+  .card .big { height:104px; display:flex; align-items:center; justify-content:center; }
+  .pct { font-size:13px; font-weight:600; }
+  .note { font-size:11px; color:var(--muted); }
+  ul { padding-left:18px; margin:8px 0 0; }
+  li { margin:5px 0; color:#33343a; }
+  code { background:#f1f1f3; padding:1px 5px; border-radius:4px; font-size:12px; }
+</style></head>
+<body><div class="wrap">
+  <h1>无线鼠标电量 · 托盘图标</h1>
+  <div class="sub">2px 描边 · 圆角电池 · 内嵌留白电量条 · 6×6 超采样抗锯齿（32px 原生绘制）</div>
+
+  <h2>浅色任务栏</h2>
+  <div class="bar light"><span class="chev">▲</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAuUlEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxEQeN7EH4ttA/J8E/AGIY6COgIWEKCkOgGniAxq0ikTL4Y5A84wWyQ4AsSlwwH+oWVdGHQBzABTzDZQD4PRAOQAZa406YEQ6YMAT4YBnwyFYEg5kZTTg1fGAN0gGtkk24I3SQdEsHwUjCgAAZzEdkt0ATMcAAAAASUVORK5CYII=" width="32" height="32" alt="100%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAz0lEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxFAYjVpIISFKikaYJj4qJGKYZ7RIdgCVctGVoe2AyOMm9kD8CIj/k4A/AHEyugOgmI9UB6wi0XK4I9AcAKfp5YD/aA5AxlqjDhiRDhjwREj3bPifWgXRwDkAFFxUKIjIqozg1TG0KL5NRlEcQ0l1POANkoFtkg14o3RQNMtHwYgCAA1Ek3FwUdDzAAAAAElFTkSuQmCC" width="32" height="32" alt="75%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA2ElEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxFAYjVpIISFKikaYJj4qJGKYZ7RIdgCVctGVUQfAHADFfAPlADg9UA5AxlpDywHyG/7LALEWCViZag4AGhYDxP/JwL3UcsAqMh3wnSqJkAIH/KdKNqSmA8gqiAbUAeDWEPkO+EBJZQSvjoEG2QPxbVItB+ceCqrjAW+QDGyTbMAbpYOiWT4KRhQAAOjfMtAr1hSrAAAAAElFTkSuQmCC" width="32" height="32" alt="45%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAy0lEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxFAYjVpIISFKikaYJj4qJGKYZ7RIdgCVctGVUQfAHADFfAPlADg9UA5AxlqjDhiRDhjwREheNpTf8N8eiD8A8X8S8HcgzqJKQQQ0aBWJlsPwB4odAG4NUe4AsiojeHUMjYLbpFoOxDGUVMcD3iAZ2CbZgDdKB0WzfBSMKAAAtaSb1i5jVzsAAAAASUVORK5CYII=" width="32" height="32" alt="25%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwElEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLsRUv///397LGZoQR0DDglSHQDzQQwRlot++fJlCg5ztJBCQpQUB8A08RFS+/jx41XBwcEVRHhGi2QHEOH70LKysv+mpqZueMy6QhMHAC3n2717NyiN/A8PD5ehuwNevXo129zc/L+qqupLAmbBHQDFfBQ7AOh7t5qaGrAafX39/UQ6AE5T5ABQ0B8/fvwRTE1AQMCj/v7+VSC8cOHCVUD5QhwOQMZaZDvg8+fPvXZ2dlhLvvnz538HOkCZZg4AGb5mzZor3t7eYOzs7HwbKST+o/ueJiGAps4XpA6YEP/fuHHjLNAB7PR2QC9I3aRJk0BBb0iXRIim7piXl9f/T58+1dM1G8JqTFDQnzlz5ja2oKdaQRR53EQUiCuAuB4ZO9RrT2lqavrfd6NkI7ocFGtR7ABQcAENWgTE/9Fx9CSP/+vvz/uPTQ6KH1FSGcGrY6BBWUD8Hd2CHY9X/k86ZY/PAbMpqY4JNkiA8W5BwAyKGiQD2yQb8EbpoGiWj4IRBQC41OOq9cVKSwAAAABJRU5ErkJggg==" width="32" height="32" alt="15%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAuElEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxFAYjVpIISFKikaYJj4qJGKYZ7RIdgCVctGVUQfAHADFfAPlADg9UA5AxlqjDhiRDhjwRDjg2XAIloSg4DKw/q8FxKFkYHtKKiN4dQw0aAoQ/ycDX6GkOh7wBsnANskGvFE6KJrlo2BEAQAciDUVlpbTNQAAAABJRU5ErkJggg==" width="32" height="32" alt="8%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA/UlEQVR42mNgGAWjAA+YNWsWHxBrkYFFKbWYHYinAPF3IP5PJl4FxDLkWn4MyaBHQHyFBHwbSe9Lkh0B1FCPpNmNzBDUgjoGHBKkaob5IIbCaNRCCglRUjTCNPGRYakvEFtg8YwWyQ4gw/IsWNQhiV2hiwOQLAfhQro6AM3yKWhycAdAMR9VHYDPcjQHwGmqOYCQ5WgOQMZaFDsAmtrxWk4zB4AKJ6QiegoBs6jrADTLZxMRTdRzAJrlO0B1BgkOoCwRkmM51bIhkG1PjuVUK4iA7EXkWE6xA2DBBarJoHmenYz6gazKaMCr4wFvkAxsk2zAG6WDolk+CkYUAABF+cxHJlxTcAAAAABJRU5ErkJggg==" width="32" height="32" alt="—"><span class="spacer"></span>
+    <span class="clock">15:51 &nbsp; 2026/11/18</span></div>
+
+  <h2>深色任务栏</h2>
+  <div class="bar dark"><span class="chev">▲</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAuUlEQVR42mNgGAWjAA/48OEDHxBrkYFFKbWYHYinAPF3IP5PJl4FxDLkWn4MyaBHQHyFBHwbSe9Lkh0B1FCPpNmNzBDUgjoGHBKkaob5ICbyuIk9EN8G4v8k4A9AHAN1BCwkRElxAEwTH9CgVSRaDncEmme0SHYAiE2BA/5Dzboy6gCYA6CYb6AcAKcHygHIWGvUASPSAQOeCAc8Gw7BknAgK6MBr44HvEEysE2yAW+UDopm+SgYUQAAOQhV6N8JQtcAAAAASUVORK5CYII=" width="32" height="32" alt="100%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA0ElEQVR42mNgGAWjAA/48OEDHxBrkYFFKbWYHYinAPF3IP5PJl4FxDLkWn4MyaBHQHyFBHwbSe9Lkh0B1FCPpNmNzBDUgjoGHBKkaob5IIbCaNRCCglRUjTCNPFRIRHDPKNFsgOolIuuDG0HRB43sQfiR0D8nwT8AYiT0R0AxXykOmAViZbDHYHmADhNLwf8R3MAMtYadcCIdMCAJ0K6Z8P/1CqIBs4BoOCiQkFEVmUEr46hRfFtMoriGEqq4wFvkAxsk2zAG6WDolk+CkYUAADfDMvHeB+k+gAAAABJRU5ErkJggg==" width="32" height="32" alt="75%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA2ElEQVR42mNgGAWjAA/48OEDHxBrkYFFKbWYHYinAPF3IP5PJl4FxDLkWn4MyaBHQHyFBHwbSe9Lkh0B1FCPpNmNzBDUgjoGHBKkaob5IIbCaNRCCglRUjTCNPFRIRHDPKNFsgOolIuujDoA5gAo5hsoB8DpgXIAMtYaWg6Q3/BfBoi1SMDKVHMA0LAYIP5PBu6llgNWkemA71RJhBQ44D9VsiE1HUBWQTSgDgAFFwUO+EBJZQSvjoEG2QPxbVItB+UeSqrjAW+QDGyTbMAbpYOiWT4KRhQAALq2ayYH//LpAAAAAElFTkSuQmCC" width="32" height="32" alt="45%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAy0lEQVR42mNgGAWjAA/48OEDHxBrkYFFKbWYHYinAPF3IP5PJl4FxDLkWn4MyaBHQHyFBHwbSe9Lkh0B1FCPpNmNzBDUgjoGHBKkaob5IIbCaNRCCglRUjTCNPFRIRHDPKNFsgOolIuujDoA5gAo5hsoB8DpgXIAMtYadcCIdMCAJ0LysqH8hv/2QPwBiP+TgL8DcRZVCiKgQatItByGP1DsAFBwUcEBZFVG8OoYGgW3SbUciGMoqY4HvEEysE2yAW+UDopm+SgYUQAAh3vULN7UknUAAAAASUVORK5CYII=" width="32" height="32" alt="25%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwklEQVR42mNgGAWjAA/48OEDHxBrkYFFKbWYHYinAPF3IP5PJl4FxDLkWn4MyaBHQHyFBHwbSe9Lkh0B1FCPpNmNkHo9PT17LGZoQR0DDglSHQDzQQwRlouam5tPwWGOFlJIiJLiAJgmPkJq3dzcVh06dKiCCM9okewAInwfumTJkv937txxw2PWFZo4AGg5X0ZGBiiN/N+/f78M3R1gb28/+9atW/9fvXr1koBZcAdAMR/FDgD63m3+/PlgNQ8fPtxPpAPgNEUOAAV9XFzcI5iao0ePPurv718FwnV1dauA8oU4HICMtch2ADDL9V69ehVrydfY2Pgd6ABlmjkAZHhpaemVkydPgvGFCxfgJd6RI0f+o/ueJiGAps4XpA6YEP/7+/ufBTqAnd4O6AWp6+npAQW9IV0SIZq6Y6dOnfpvYWFRT9dsCKsxQUEfGRl5G1vQU60gijxuIgrEFUBcj4xn3miZMnPmzP/e04w2ostBsRbFDgAFF9CgRUD8Hx13Hij/71Zu9h+bHBQ/oqQyglfHQIOygPg7ugUueab/w/YZ43PAbEqqY4INEmC8WxAwg6IGycA2yQa8UToomuWjYEQBAHfrK6OkIfPsAAAAAElFTkSuQmCC" width="32" height="32" alt="15%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAuUlEQVR42mNgGAWjAA/48OEDHxBrkYFFKbWYHYinAPF3IP5PJl4FxDLkWn4MyaBHQHyFBHwbSe9Lkh0B1FCPpNmNzBDUgjoGHBKkaob5IIbCaNRCCglRUjTCNPFRIRHDPKNFsgOolIuujDoA5gAo5hsoB8DpgXIAMtYadcCIdMCAJ8IBz4ZDsCQEBZeB9X8tIA4lA9tTUhnBq2OgQVOA+D8Z+Aol1fGAN0gGtkk24I3SQdEsHwUjCgAA7lBta3qMlgEAAAAASUVORK5CYII=" width="32" height="32" alt="8%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA/ElEQVR42mNgGAWjAA+oqanhA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxFAYjVpIISFKikaYJj4yLPUFYgssntEi2QFkWJ4FizoksSt0cQCS5SBcSFcHoFk+BU0O7gAo5qOqA/BZjuYAOE01BxCyHM0ByFiLYgdAUztey2nmAFDhhFRETyFgFnUdgGb5bCKiiXoOQLN8B6jOIMEBlCVCciynWjYEsu3JsZxqBRGQvYgcyyl2ACy4QDUZNM+zk1E/kFUZDXh1POANkoFtkg14o3RQNMtHwYgCAD+lZ2HV+jUXAAAAAElFTkSuQmCC" width="32" height="32" alt="—"><span class="spacer"></span>
+    <span class="clock">15:51 &nbsp; 2026/11/18</span></div>
+
+  <h2>真实尺寸（上：32px，下：16px 缩放）</h2>
+  <div class="smallrow"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAa0lEQVR42mNgGDRAXl6eEYjTgHgKDtwPxIb4DJgExKeBOBeIs7DgRiB+h9MQoMQ3t0m6IZHHTb4B8X8s+BzUkH5cBoAUheLQDMZQl0yh1ID9QNxEiQH/oVh0wAyg2AtTaBaNFCckypLygAEAOYjRDU3ZWgoAAAAASUVORK5CYII=" width="16" height="16" alt="100%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgUlEQVR42mNgGDRAXl6eEYjTgHgKDtwPxIb4DJgExKeBOBeIs7DgRiB+h9MQoMQ3IJYi4EqQIf24JP8T4U2QS6bgNCDyuIkVEH8H4v9Y8AWoAfuBuAmXAaE4NIMx1ID/UCw6YAZQ7AWcgfjNbZJuCFDhNxwGnCMUjRQnJMqS8oABAM15reC1eyd7AAAAAElFTkSuQmCC" width="16" height="16" alt="75%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhElEQVR42mNgGDRAXl6eEYjTgHgKDtwPxIb4DJgExKeBOBeIs7DgRiB+h9MQoMQ3IJYi4EqQIf24JP8T4U2QS6ZQasB+IG6ixID/UCyKYYD8hv/iQDwRiKdgwdnEGBAKxP9x4L8EvUDAgP+EAvGbfNOOEKDCbzgMOEcoGilOSJQl5QEDAPhjlhe7rQbwAAAAAElFTkSuQmCC" width="16" height="16" alt="45%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeElEQVR42mNgGDRAXl6eEYjTgHgKDtwPxIb4DJgExKeBOBeIs7DgRiB+h9MQoMQ3IJYi4EqQIf24JP8T4U2QS6ZQasB+IG6ixID/UCw6YAbg9oL8hv9WQPwbiP9jwVcIBeI3+aYdIUCF33AYcI5QNFKckChLygMGACDGbapH5KSfAAAAAElFTkSuQmCC" width="16" height="16" alt="25%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+0lEQVR42mNgGDRAXl6eEYjTgHgKDtwPxIb4DJgExKeBOBeIs2DY2tq6EspuBOJ3OA0BSnwDYilksWfPnumvXr3aGUkNyJB+XAb8R+b///+fuaam5rydnZ0EkhqQS6YQZcCmTZsqtLS0XqKpARmwH4ib8Brw5csXNV9f3+9AA757e3tf2bFjRy+SAf+hWBSnAdu3b7cFaszS0NA4GRIS8gnoHTmSDIABbW3tK7t3784k2guRx01YgdgWiO295uq51XSVPYo9YekI4gOxFqFA/OYxXS8WqPAvEP8vPBD2v+BsIMhQGL5HKBpREpKlpWUFcoIiJiFRlpQHDAAA4NWKmlL6wSsAAAAASUVORK5CYII=" width="16" height="16" alt="15%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbUlEQVR42mNgGDRAXl6eEYjTgHgKDtwPxIb4DJgExKeBOBeIs7DgRiB+h9MQoMQ3IJYi4EqQIf24JP8T4U2QS6ZQasB+IG6ixID/UCw6YAZQ7AWcgfhN02Cdl4H1/1U48ExC0UhxQqIsKQ8YAADVQFL0zWAV9QAAAABJRU5ErkJggg==" width="16" height="16" alt="8%"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmklEQVR42mNgGDRg1qxZjECcBsRTcOB+IDbEZ8AkID4NxLlAnIUFNwLxO5yGACW+AbEUDjlhIOaDGtKPy4D/OMSlgPgmEIdBXTKFaAOQNHdC+SAD9gNxE0EDoM6Ga0Yy4D8Ui+I0AMgWBOIzQNyNpoawAUia54KiFosB+L0ApLdi04xkwBS80QjE8tg0Q9XgjUaKExJlSXnAAACnSOB8OknC5AAAAABJRU5ErkJggg==" width="16" height="16" alt="—"></div>
+
+  <h2>放大 3 倍对照</h2>
+  <div class="grid">
+      <div class="card">
+        <div class="big"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAuUlEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxEQeN7EH4ttA/J8E/AGIY6COgIWEKCkOgGniAxq0ikTL4Y5A84wWyQ4AsSlwwH+oWVdGHQBzABTzDZQD4PRAOQAZa406YEQ6YMAT4YBnwyFYEg5kZTTg1fGAN0gGtkk24I3SQdEsHwUjCgAAZzEdkt0ATMcAAAAASUVORK5CYII=" width="96" height="96" alt=""></div>
+        <div class="pct">100%</div>
+        <div class="note">满电</div>
+      </div>
+      <div class="card">
+        <div class="big"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAz0lEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxFAYjVpIISFKikaYJj4qJGKYZ7RIdgCVctGVoe2AyOMm9kD8CIj/k4A/AHEyugOgmI9UB6wi0XK4I9AcAKfp5YD/aA5AxlqjDhiRDhjwREj3bPifWgXRwDkAFFxUKIjIqozg1TG0KL5NRlEcQ0l1POANkoFtkg14o3RQNMtHwYgCAA1Ek3FwUdDzAAAAAElFTkSuQmCC" width="96" height="96" alt=""></div>
+        <div class="pct">75%</div>
+        <div class="note">&nbsp;</div>
+      </div>
+      <div class="card">
+        <div class="big"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA2ElEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxFAYjVpIISFKikaYJj4qJGKYZ7RIdgCVctGVUQfAHADFfAPlADg9UA5AxlpDywHyG/7LALEWCViZag4AGhYDxP/JwL3UcsAqMh3wnSqJkAIH/KdKNqSmA8gqiAbUAeDWEPkO+EBJZQSvjoEG2QPxbVItB+ceCqrjAW+QDGyTbMAbpYOiWT4KRhQAAOjfMtAr1hSrAAAAAElFTkSuQmCC" width="96" height="96" alt=""></div>
+        <div class="pct">45%</div>
+        <div class="note">琥珀</div>
+      </div>
+      <div class="card">
+        <div class="big"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAy0lEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxFAYjVpIISFKikaYJj4qJGKYZ7RIdgCVctGVUQfAHADFfAPlADg9UA5AxlqjDhiRDhjwREheNpTf8N8eiD8A8X8S8HcgzqJKQQQ0aBWJlsPwB4odAG4NUe4AsiojeHUMjYLbpFoOxDGUVMcD3iAZ2CbZgDdKB0WzfBSMKAAAtaSb1i5jVzsAAAAASUVORK5CYII=" width="96" height="96" alt=""></div>
+        <div class="pct">25%</div>
+        <div class="note">&nbsp;</div>
+      </div>
+      <div class="card">
+        <div class="big"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwElEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLsRUv///397LGZoQR0DDglSHQDzQQwRlot++fJlCg5ztJBCQpQUB8A08RFS+/jx41XBwcEVRHhGi2QHEOH70LKysv+mpqZueMy6QhMHAC3n2717NyiN/A8PD5ehuwNevXo129zc/L+qqupLAmbBHQDFfBQ7AOh7t5qaGrAafX39/UQ6AE5T5ABQ0B8/fvwRTE1AQMCj/v7+VSC8cOHCVUD5QhwOQMZaZDvg8+fPvXZ2dlhLvvnz538HOkCZZg4AGb5mzZor3t7eYOzs7HwbKST+o/ueJiGAps4XpA6YEP/fuHHjLNAB7PR2QC9I3aRJk0BBb0iXRIim7piXl9f/T58+1dM1G8JqTFDQnzlz5ja2oKdaQRR53EQUiCuAuB4ZO9RrT2lqavrfd6NkI7ocFGtR7ABQcAENWgTE/9Fx9CSP/+vvz/uPTQ6KH1FSGcGrY6BBWUD8Hd2CHY9X/k86ZY/PAbMpqY4JNkiA8W5BwAyKGiQD2yQb8EbpoGiWj4IRBQC41OOq9cVKSwAAAABJRU5ErkJggg==" width="96" height="96" alt=""></div>
+        <div class="pct">15%</div>
+        <div class="note">充电中</div>
+      </div>
+      <div class="card">
+        <div class="big"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAuElEQVR42mNgGAWjAA+Ql5fnA2ItMrAopRazA/EUIP4OxP/JxKuAWIZcy48hGfQIiK+QgG8j6X1JsiOAGuqRNLuRGYJaUMeAQ4JUzTAfxFAYjVpIISFKikaYJj4qJGKYZ7RIdgCVctGVUQfAHADFfAPlADg9UA5AxlqjDhiRDhjwRDjg2XAIloSg4DKw/q8FxKFkYHtKKiN4dQw0aAoQ/ycDX6GkOh7wBsnANskGvFE6KJrlo2BEAQAciDUVlpbTNQAAAABJRU5ErkJggg==" width="96" height="96" alt=""></div>
+        <div class="pct">8%</div>
+        <div class="note">低电量</div>
+      </div>
+      <div class="card">
+        <div class="big"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA/UlEQVR42mNgGAWjAA+YNWsWHxBrkYFFKbWYHYinAPF3IP5PJl4FxDLkWn4MyaBHQHyFBHwbSe9Lkh0B1FCPpNmNzBDUgjoGHBKkaob5IIbCaNRCCglRUjTCNPGRYakvEFtg8YwWyQ4gw/IsWNQhiV2hiwOQLAfhQro6AM3yKWhycAdAMR9VHYDPcjQHwGmqOYCQ5WgOQMZaFDsAmtrxWk4zB4AKJ6QiegoBs6jrADTLZxMRTdRzAJrlO0B1BgkOoCwRkmM51bIhkG1PjuVUK4iA7EXkWE6xA2DBBarJoHmenYz6gazKaMCr4wFvkAxsk2zAG6WDolk+CkYUAABF+cxHJlxTcAAAAABJRU5ErkJggg==" width="96" height="96" alt=""></div>
+        <div class="pct">—</div>
+        <div class="note">未检测到</div>
+      </div></div>
+
+  <h2>设计说明</h2>
+  <ul>
+    <li>外壳与正极都走圆角几何，描边 2px 上下贯通，<b>32px 下不会出现断线</b>。</li>
+    <li>电量条与外壳之间留 1.2px 空气层，形成「内嵌式」观感，比贴边的进度条更透气。</li>
+    <li>配色取自系统语义色：绿 <code>#34C759</code>、琥珀 <code>#FFB01F</code>、橙 <code>#FF8A00</code>、红 <code>#FF3B30</code>。</li>
+    <li>充电时闪电用描边色，并带 1.2px 留白边——压在电量条上也清楚，深浅主题都不糊。</li>
+    <li>未检测到：灰色轮廓 + 一道斜杠，与「电量 0%」明确区分。</li>
+    <li>描边色随系统任务栏主题自动切换（<code>SystemUsesLightTheme</code>），浅色下深灰、深色下近白。</li>
+  </ul>
+</div></body></html>

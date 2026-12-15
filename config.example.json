@@ -1,0 +1,13 @@
+{
+  "poll_seconds": 60,
+  "low_threshold": 20,
+  "notify_low": true,
+  "notify_on_charging": false,
+  "push": {
+    "enabled": false,
+    "provider": "wecom",
+    "target": "",
+    "on_low": true,
+    "min_interval_minutes": 30
+  }
+}
