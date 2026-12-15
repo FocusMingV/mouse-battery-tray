@@ -1,6 +1,12 @@
 # AGENT.md — 给 AI Agent 的操作说明
 
-这个项目（MouseBatteryTray，专用于 One's Member G1 轻量化 PAW3395 三模无线鼠标，经 COMPX 2.4G 接收器读取电量）自带一套 **AI-First CLI**：不需要 MCP，只要调用可执行文件并解析 `--json` 输出即可。完整参数表、JSON 示例与错误码见 [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md)；机器可读的命令清单用 `schema --json` 获取。
+这个项目（MouseBatteryTray）自带一套 **AI-First CLI**：不需要 MCP，只要调用可执行文件并解析 `--json` 输出即可。完整参数表、JSON 示例与错误码见 [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md)；机器可读的命令清单用 `schema --json` 获取。
+
+## 适用设备（写文案 / 向用户转述时使用）
+
+- **鼠标**：One's Member G1（1号会员店自有品牌，轻量化 PAW3395 三模无线鼠标，黑色）
+- **取数通道**：只通过随附的 COMPX 2.4G USB 接收器读取（`VID 3554` / `PID F55D`，HID Usage Page `0xFF02`）；蓝牙模式电量由 Windows 系统显示，有线模式无需电量
+- 程序界面自身的提示文案保持泛称「无线鼠标电量」；需要写出具体型号时，以本节信息为准，不要把型号硬编码进程序输出
 
 ```powershell
 MouseBatteryTray.exe schema --json     # 先拿机器可读清单（最可靠）

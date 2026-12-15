@@ -747,7 +747,7 @@ def cmd_autostart_disable(args) -> Result:
     return _autostart_change(args, False)
 
 
-DEFAULT_PUSH_TEST_TEXT = "这是一条测试消息：One's Member G1 电量托盘工作正常。"
+DEFAULT_PUSH_TEST_TEXT = "这是一条测试消息：无线鼠标电量托盘工作正常。"
 
 
 def cmd_push_test(args) -> Result:
@@ -918,7 +918,7 @@ _TYPE_MAP = {"int": int, "float": float, "str": str}
 def build_parser() -> argparse.ArgumentParser:
     """由 ``COMMAND_SPECS`` 构建参数解析器（保证清单与实际注册的命令一致）。"""
     parser = _Parser(prog="MouseBatteryTray",
-                     description="One's Member G1 无线鼠标电量托盘（经 COMPX 2.4G 接收器，AI 友好 CLI）。"
+                     description="COMPX 2.4G 无线鼠标电量托盘（AI 友好 CLI）。"
                                  "无参数运行会启动托盘 GUI；加 --json 输出严格 JSON。")
     sub = parser.add_subparsers(dest="command", metavar="<command>")
     groups: dict = {}

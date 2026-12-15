@@ -1,4 +1,4 @@
-"""Windows 系统托盘程序：实时显示 One's Member G1 无线鼠标电量（经 COMPX 2.4G 接收器）。
+"""Windows 系统托盘程序：实时显示 COMPX 2.4G 无线鼠标电量。
 
 功能
 ----
@@ -33,7 +33,7 @@ if sys.platform != "win32":
 
 # ---------------------------------------------------------------- 常量
 
-APP_NAME = "One's Member G1 电量"
+APP_NAME = "无线鼠标电量"
 APP_VERSION = "2.0.0"
 WINDOW_CLASS = "MouseBatteryTrayWnd"
 MUTEX_NAME = "Global\\MouseBatteryTray_SingleInstance"
@@ -469,7 +469,7 @@ class TrayApp:
     def _tooltip(self, reading: Reading) -> str:
         if not reading.ok:
             return (f"{APP_NAME}：未检测到鼠标")[:127]
-        tip = f"{APP_NAME} {reading.percent}%"
+        tip = f"无线鼠标电量 {reading.percent}%"
         if reading.voltage_mv:
             tip += f" · {reading.voltage_v:.2f}V"
         if reading.charging:
@@ -538,11 +538,11 @@ class TrayApp:
             self.low_notified = True
             message = f"电量仅剩 {percent}%，建议尽快充电"
             if self.cfg.get("notify_low", True):
-                self.balloon("One's Member G1 电量偏低", message)
+                self.balloon("无线鼠标电量偏低", message)
             self._maybe_push(message)
         if (reading.charging and not previous.charging
                 and self.cfg.get("notify_on_charging")):
-            self.balloon("One's Member G1 开始充电", f"当前电量 {percent}%")
+            self.balloon("无线鼠标开始充电", f"当前电量 {percent}%")
 
     def _maybe_push(self, message: str) -> None:
         push_cfg = self.cfg.get("push", {})
@@ -671,7 +671,7 @@ class TrayApp:
             self.balloon("推送未配置", "请先在 config.json 的 push.target 中填写推送地址")
             return
         push_cfg["enabled"] = True
-        ok, info = send_push(push_cfg, "这是一条测试消息：One's Member G1 电量托盘工作正常。", APP_NAME)
+        ok, info = send_push(push_cfg, "这是一条测试消息：无线鼠标电量托盘工作正常。", APP_NAME)
         self.balloon("推送成功" if ok else "推送失败", info[:180])
 
     def quit(self) -> None:
@@ -716,14 +716,14 @@ class TrayApp:
     def _show_status_balloon(self) -> None:
         reading = self.state
         if not reading.ok:
-            self.balloon("One's Member G1", "未检测到鼠标接收器，请检查 USB 接收器或鼠标电源")
+            self.balloon("无线鼠标", "未检测到鼠标接收器，请检查 USB 接收器或鼠标电源")
             return
         text = f"{reading.percent}%"
         if reading.voltage_mv:
             text += f"（{reading.voltage_v:.2f} V）"
         if reading.charging:
             text += "，正在充电"
-        self.balloon("One's Member G1 电量", text)
+        self.balloon("无线鼠标电量", text)
 
     def run(self) -> None:
         self.create_window()
