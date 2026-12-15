@@ -14,7 +14,7 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Callable, Dict, Tuple
 
-DEFAULT_TITLE = "无线鼠标电量"
+DEFAULT_TITLE = "One's Member G1 电量"
 HTTP_TIMEOUT = 8
 
 

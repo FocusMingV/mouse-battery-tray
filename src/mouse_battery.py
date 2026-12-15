@@ -1,9 +1,9 @@
-"""COMPX 2.4G 无线鼠标电量读取（HID 私有协议，仅依赖 Python 标准库）。
+"""One's Member G1 无线鼠标电量读取（经 COMPX 2.4G 接收器，HID 私有协议，仅依赖 Python 标准库）。
 
 支持设备
 --------
 USB ``VID 0x3554 / PID 0xF55D``，HID usage page ``0xFF02`` 的私有集合。
-这是 COMPX 2.4G 无线接收器（随 "Ones Member G1" 等无线鼠标附带）的接口。
+这是 One's Member G1 轻量化 PAW3395 三模无线鼠标（1号会员店）附带的 COMPX 2.4G 无线接收器接口。
 
 协议
 ----

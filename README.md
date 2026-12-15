@@ -1,10 +1,10 @@
-# 无线鼠标电量托盘 · MouseBatteryTray
+# One's Member G1 电量托盘 · MouseBatteryTray
 
-> Windows 系统托盘小工具：实时显示 **COMPX 2.4G 无线鼠标**的电量。纯 Python 标准库实现，零第三方依赖，自带矢量图标、低电量提醒与微信推送，并提供 **AI Agent 友好的命令行接口**（`--json` / `--dry-run` / `--confirm` / 语义化退出码）。
+> 专为 **One's Member G1**（1号会员店 · 轻量化 PAW3395 三模无线鼠标，黑色）做的 Windows 系统托盘小工具：通过随鼠标附带的 **COMPX 2.4G 接收器**实时显示电量。纯 Python 标准库实现，零第三方依赖，自带矢量图标、低电量提醒与微信推送，并提供 **AI Agent 友好的命令行接口**（`--json` / `--dry-run` / `--confirm` / 语义化退出码）。
 
 ![图标预览：上排浅色任务栏，下排深色任务栏，依次为 100% / 75% / 45% / 25% / 15% 充电中 / 8% 低电量 / 离线](assets/preview.png)
 
-*A tiny Windows tray app that reads the battery level of COMPX 2.4G wireless mice (USB `VID:PID = 3554:F55D`, HID usage page `0xFF02`) by speaking the vendor's private HID protocol directly. Pure Python standard library, no dependencies. MIT licensed.*
+*A tiny Windows tray app for the **One's Member G1** (1号会员店, lightweight PAW3395 tri-mode wireless mouse) that reads its battery level through the bundled COMPX 2.4G USB receiver (USB `VID:PID = 3554:F55D`, HID usage page `0xFF02`) by speaking the vendor's private HID protocol directly. Pure Python standard library, no dependencies. MIT licensed.*
 
 ---
 
@@ -23,14 +23,16 @@
 
 | 项目 | 值 |
 | --- | --- |
+| 适配鼠标 | One's Member G1（1号会员店自有品牌，轻量化 PAW3395 三模无线鼠标，黑色） |
+| 取数通道 | 随附 COMPX 2.4G USB 接收器 |
 | USB Vendor ID | `0x3554` |
 | USB Product ID | `0xF55D` |
 | HID Usage Page | `0xFF02` |
 | 报告长度 | 17 字节输入 / 17 字节输出 |
 
-已测试设备：随 **Ones Member G1** 无线鼠标附带的 COMPX 2.4G 接收器（系统里显示为 `vid_3554&pid_f55d&mi_01&col05`）。使用同款接收器的其他鼠标通常也适用，但未逐一验证。
+实测设备：**One's Member G1** 鼠标 + 配套 COMPX 2.4G 接收器（系统里显示为 `vid_3554&pid_f55d&mi_01&col05`）。
 
-> 只支持 Windows 10 / 11。仅使用标准 HID 接口 + 厂商私有协议，不兼容蓝牙鼠标（蓝牙鼠标由 Windows 自带电池图标即可显示）。
+> G1 是三模鼠标（蓝牙 / 2.4G / 有线），但本程序**只读取 2.4G 接收器通道**：用蓝牙模式连接时电量由 Windows 自带的蓝牙设备电量显示，用有线模式时无需电量。使用同款接收器的其他鼠标通常也能读，但未逐一验证。仅支持 Windows 10 / 11。
 
 ## 快速开始
 
@@ -175,7 +177,7 @@ MouseBatteryTray.exe push test --dry-run --json                      # 推送预
 
 4. 托盘右键 →「测试微信推送」，群里收到消息即配置成功。
 
-> 推送内容示例：`【无线鼠标电量】电量仅剩 15%，建议尽快充电` + 时间。
+> 推送内容示例：`【One's Member G1 电量】电量仅剩 15%，建议尽快充电` + 时间。
 
 ## 构建
 
@@ -267,7 +269,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 刚充满或刚插上线时，接收器上报的缓存值更新较慢，正常使用一段时间后会跟随变化。
 
 **支持别的品牌鼠标吗？**
-不支持。本项目只实现了 `3554:F55D` 这颗 COMPX 接收器的私有协议；其他厂商的协议不同，需要自行适配 `src/mouse_battery.py`。
+不支持。本项目是专为 **One's Member G1** 写的，只实现了随附的 `3554:F55D` COMPX 接收器私有协议；其他厂商的协议不同，需要自行适配 `src/mouse_battery.py`。同款接收器的其他鼠标可能可用，但不保证。
 
 **隐私相关**
 程序不联网上报任何数据，只会在你配置了推送并触发低电量/测试时向你填写的 Webhook 地址发请求。
@@ -278,7 +280,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 
 ## 免责声明
 
-本项目是非官方工具，与 Ones、COMPX 及其关联公司无关。协议细节来自对本机设备与厂商驱动文件的互操作分析，仅用于读取电量、不修改设备设置；使用风险自负。
+本项目是非官方工具，与 One's Member（1号会员店）、Ones、COMPX 及其关联公司无关。协议细节来自对本机设备与厂商驱动文件的互操作分析，仅用于读取电量、不修改设备设置；使用风险自负。
 
 ## License
 

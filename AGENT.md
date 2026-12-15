@@ -1,6 +1,6 @@
 # AGENT.md — 给 AI Agent 的操作说明
 
-这个项目（MouseBatteryTray）自带一套 **AI-First CLI**：不需要 MCP，只要调用可执行文件并解析 `--json` 输出即可。完整参数表、JSON 示例与错误码见 [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md)；机器可读的命令清单用 `schema --json` 获取。
+这个项目（MouseBatteryTray，专用于 One's Member G1 轻量化 PAW3395 三模无线鼠标，经 COMPX 2.4G 接收器读取电量）自带一套 **AI-First CLI**：不需要 MCP，只要调用可执行文件并解析 `--json` 输出即可。完整参数表、JSON 示例与错误码见 [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md)；机器可读的命令清单用 `schema --json` 获取。
 
 ```powershell
 MouseBatteryTray.exe schema --json     # 先拿机器可读清单（最可靠）

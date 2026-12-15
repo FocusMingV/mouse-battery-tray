@@ -567,7 +567,7 @@ python src\cli.py <command> [args] [--json]         # 源码运行
   "requires_confirm": true,
   "provider": "wecom",
   "target": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=***",
-  "text": "这是一条测试消息：无线鼠标电量托盘工作正常。",
+  "text": "这是一条测试消息：One's Member G1 电量托盘工作正常。",
   "request": {
     "provider": "wecom",
     "url": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=***",
@@ -575,7 +575,7 @@ python src\cli.py <command> [args] [--json]         # 源码运行
     "body": {
       "msgtype": "text",
       "text": {
-        "content": "这是一条测试消息：无线鼠标电量托盘工作正常。"
+        "content": "这是一条测试消息：One's Member G1 电量托盘工作正常。"
       }
     }
   }
@@ -592,7 +592,7 @@ python src\cli.py <command> [args] [--json]         # 源码运行
   "applied": true,
   "provider": "wecom",
   "target": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=***",
-  "text": "这是一条测试消息：无线鼠标电量托盘工作正常。",
+  "text": "这是一条测试消息：One's Member G1 电量托盘工作正常。",
   "sent": true,
   "response": "{\"errcode\":0,\"errmsg\":\"ok\"}"
 }
