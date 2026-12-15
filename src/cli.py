@@ -796,6 +796,24 @@ def cmd_tray_status(args) -> Result:
     return Result(payload, human)
 
 
+def _spawn_env() -> dict:
+    """构造启动托盘子进程用的环境变量。
+
+    打包为单文件 exe 后，PyInstaller 会用 ``_PYI_ARCHIVE_FILE`` /
+    ``_PYI_PARENT_PROCESS_LEVEL`` 等变量标记「当前进程是引导器的子进程」。
+    如果把这些变量原样继承给新启动的托盘进程，新进程会复用当前 CLI 的临时
+    解压目录，CLI 退出时引导器删不掉目录并弹出 Warning 对话框，导致调用方
+    一直等待。这里清掉 ``_PYI_*`` 并设置 ``PYINSTALLER_RESET_ENVIRONMENT=1``，
+    让子进程作为全新的顶层实例解压并运行。
+    """
+    env = dict(os.environ)
+    for key in list(env):
+        if key.startswith("_PYI_") or key == "PYINSTALLER_RESET_ENVIRONMENT":
+            env.pop(key, None)
+    env["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+    return env
+
+
 def cmd_tray_start(args) -> Result:
     launch_command = tray_app.tray_command()
     info = tray_app.tray_process_info()
@@ -816,7 +834,7 @@ def cmd_tray_start(args) -> Result:
              | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
     try:
         proc = subprocess.Popen(
-            launch_command, cwd=tray_app.app_dir(),
+            launch_command, cwd=tray_app.app_dir(), env=_spawn_env(),
             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             close_fds=True, creationflags=flags)
     except OSError as exc:

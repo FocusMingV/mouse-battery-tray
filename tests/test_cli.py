@@ -822,7 +822,11 @@ class TrayTest(CliTestBase):
         info_mock = self._patch("tray_process_info",
                                 side_effect=[self.IDLE, self.RUNNING])
         fake_proc = SimpleNamespace(pid=555)
-        with mock.patch.object(cli.subprocess, "Popen", return_value=fake_proc) as popen:
+        fake_env = {"PATH": "x", "_PYI_ARCHIVE_FILE": "archive", "_PYI_PARENT_PROCESS_LEVEL": "1",
+                    "_PYI_SPLASH_IPC": "1", "PYINSTALLER_RESET_ENVIRONMENT": "1",
+                    "KEEP_ME": "yes"}
+        with mock.patch.dict(cli.os.environ, fake_env, clear=True), \
+                mock.patch.object(cli.subprocess, "Popen", return_value=fake_proc) as popen:
             code, payload, _ = run_json(["tray", "start", "--confirm"])
         self.assertEqual(code, 0)
         self.assertTrue(payload["started"])
@@ -834,6 +838,10 @@ class TrayTest(CliTestBase):
         self.assertEqual(kwargs["cwd"], str(self.tmpdir))
         self.assertEqual(kwargs["stdin"], cli.subprocess.DEVNULL)
         self.assertTrue(kwargs["creationflags"] & cli.subprocess.DETACHED_PROCESS)
+        child_env = kwargs["env"]
+        self.assertFalse([k for k in child_env if k.startswith("_PYI_")])
+        self.assertEqual(child_env["PYINSTALLER_RESET_ENVIRONMENT"], "1")
+        self.assertEqual(child_env["KEEP_ME"], "yes")
 
     def test_start_timeout_exit_5(self):
         self._patch("tray_command", return_value=["C:\\fake\\MouseBatteryTray.exe"])
