@@ -96,7 +96,50 @@ MouseBatteryTray.exe tray start --dry-run --json
 MouseBatteryTray.exe tray start --confirm --json
 ```
 
+## 改代码指南（给其他 AI / 维护者）
+
+### 仓库地图
+
+| 路径 | 职责 |
+| --- | --- |
+| `src/cli.py` | 唯一程序入口（`MouseBatteryTray.spec` 指向它）；`COMMAND_SPECS` 是全部子命令与参数的唯一声明，`main()` 解析并分发；无参数运行时启动托盘 GUI；`_spawn_env()` 清理 PyInstaller 环境变量 |
+| `src/tray_app.py` | 托盘窗口与消息循环、图标 / 悬停提示、`poll_loop` 轮询、低电量状态机、气泡与推送；配置读写（`merge_config` / `read_config_raw` / `write_config_atomic`）、开机自启注册表、单实例互斥、托盘进程探测 |
+| `src/mouse_battery.py` | COMPX HID 私有协议：`build_frame` / `parse_battery_frame` 纯函数 + `MouseBattery` 会话（常驻读线程、最多等 9 秒、每 3 秒补发、`DeviceLost` 句柄自愈）+ `find_devices` |
+| `src/icon.py` | 纯几何 32×32 图标渲染：`render_icon(percent, charging, offline, light)` 返回 BGRA 像素，`make_icon(...)` 生成 HICON，不依赖图片资源 |
+| `src/notify.py` | 推送：`PROVIDERS` 表（`wecom` / `serverchan` / `pushplus` / `custom`）、`build_request`（纯函数，可离线预览）、`send_request`、`redact_target` |
+| `tests/test_core.py` | 协议编解码、图标渲染、推送载荷单元测试 |
+| `tests/test_cli.py` | CLI 护栏、退出码、`--json` 纯度与各子命令行为（mock 文件与进程，不访问硬件） |
+| `tests/test_docs_sync.py` | 命令注册表 ↔ 文档强制核对（文档过时直接失败） |
+| `scripts/` | `build.ps1` 一键打包；`make_preview.py` 重新生成 `assets/preview.png` |
+| `docs/CLI_REFERENCE.md` | 全部命令的参数表、JSON 示例、错误码与 AI 工作流（权威参考） |
+
+### 修改时必须保持的约束
+
+- 仅支持 Windows，仅用 Python 标准库，不引入第三方运行时依赖。
+- 不修改厂商设备设置，只发送电量查询帧。接收器静置会休眠，**不要缩短轮询 / 补发间隔**（高频轮询会让它彻底不应答）；当前策略是等 9 秒、每 3 秒补发、10 分钟内沿用旧读数并标注时间。
+- 程序界面文案保持泛称「无线鼠标电量」；具体型号（One's Member G1）只写在 `AGENT.md` / `README.md`，不要硬编码进 `APP_NAME` 或提示文案。
+- 改 CLI：先改 `COMMAND_SPECS` 与对应处理函数，再同步 `docs/CLI_REFERENCE.md` 的参数表 / JSON 示例和 `AGENT.md` 的命令速查，否则 `test_docs_sync.py` 失败。
+- 改图标、推送文案或配置默认值时，同步检查 `scripts/make_preview.py`、文档示例与单测期望值。
+- 运行时文件（`config.json`、`tray.log`、`*.exe`、`build/`、`dist/`）已在 `.gitignore` 中，不要提交。
+
+### 本地验证与打包
+
+```powershell
+python -m unittest discover -s tests -v          # 当前 92 项测试，不访问硬件
+python src\cli.py status --timeout 12 --json     # 实机读取一次电量（需插接收器）
+python scripts\make_preview.py                   # 重新生成图标预览 assets/preview.png
+```
+
+打包（需先 `pip install pyinstaller`）：
+
+```powershell
+python -m PyInstaller --noconfirm --clean MouseBatteryTray.spec
+```
+
+替换根目录 `MouseBatteryTray.exe` 前先停掉托盘（文件被占用）：`MouseBatteryTray.exe tray stop --confirm --json`；替换后再 `MouseBatteryTray.exe tray start --confirm --json`。
+
 ## 参考
 
 - 完整参数表、输出示例、错误码与工作流：[`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md)
-- 文档与命令清单的一致性由 `tests/test_docs_sync.py` 强制校验，修改 CLI 后请同步更新上述两个文档并运行 `python -m unittest discover -s tests -v`。
+- 项目介绍、协议原理、配置与构建：[`README.md`](README.md)
+- 文档与命令清单的一致性由 `tests/test_docs_sync.py` 强制校验，修改 CLI 后请同步更新上述文档并运行 `python -m unittest discover -s tests -v`。

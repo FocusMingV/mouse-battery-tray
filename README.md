@@ -235,7 +235,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 │   ├── notify.py          # 推送渠道（企业微信 / Server酱 / PushPlus / Webhook）
 │   └── tray_app.py        # 托盘窗口、菜单、轮询与提醒逻辑（配置 / 自启 / 进程探测辅助）
 ├── docs/CLI_REFERENCE.md  # CLI 权威参考（参数表 / JSON 示例 / 错误码 / AI 工作流）
-├── AGENT.md               # 给 AI Agent 的操作说明与硬性规则
+├── AGENT.md               # 给 AI Agent 的操作说明 + 改代码指南 + 硬性规则
 ├── tests/
 │   ├── test_core.py       # 协议、图标、推送单元测试
 │   ├── test_cli.py        # CLI 护栏、退出码、--json 纯度与子命令行为测试
