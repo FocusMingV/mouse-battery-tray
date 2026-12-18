@@ -1,0 +1,81 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "发布标签（留空则自动使用 src/tray_app.py 中的 APP_VERSION，例如 v2.0.0）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 语法编译与单元测试
+        shell: pwsh
+        run: |
+          python -m compileall -q src tests scripts
+          python -m unittest discover -s tests -v
+
+      - name: 确定发布标签
+        id: meta
+        shell: pwsh
+        run: |
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $tag = "${{ github.ref_name }}"
+          } elseif ("${{ inputs.tag }}".Trim() -ne "") {
+            $tag = "${{ inputs.tag }}".Trim()
+          } else {
+            $ver = python -c "import sys; sys.path.insert(0, 'src'); import tray_app; print(tray_app.APP_VERSION)"
+            $tag = "v$($ver.Trim())"
+          }
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          Write-Host "Release tag: $tag"
+
+      - name: 安装 PyInstaller 并打包单文件 exe
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          python -m PyInstaller --noconfirm --clean MouseBatteryTray.spec
+          if (-not (Test-Path dist\MouseBatteryTray.exe)) {
+            throw "未生成 dist\MouseBatteryTray.exe"
+          }
+
+      - name: 生成 SHA256 校验文件
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash -Algorithm SHA256 dist\MouseBatteryTray.exe).Hash.ToLower()
+          Set-Content -Path dist\SHA256SUMS.txt -Value "$hash  MouseBatteryTray.exe" -Encoding ascii
+          Get-Content dist\SHA256SUMS.txt
+
+      - name: 发布或更新 GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          gh release view $env:RELEASE_TAG 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:RELEASE_TAG dist/MouseBatteryTray.exe dist/SHA256SUMS.txt --clobber
+          } else {
+            gh release create $env:RELEASE_TAG dist/MouseBatteryTray.exe dist/SHA256SUMS.txt `
+              --target $env:TARGET_SHA `
+              --title "MouseBatteryTray $env:RELEASE_TAG" `
+              --generate-notes
+          }
